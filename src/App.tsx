@@ -19,12 +19,16 @@ import {
   todayISO,
 } from './utils/ledger';
 import { applyDevicePerfClass } from './utils/devicePerf';
+import { parseApkAuthParams } from './utils/apkAuth';
 import { AmbientOrbs } from './components/AmbientOrbs';
 import { HeaderBar } from './components/HeaderBar';
 import { AddEntryView } from './components/AddEntryView';
 import { Toast } from './components/Toast';
 import { OfflineIndicator } from './components/OfflineIndicator';
 
+const ApkAuthBridge = lazy(() =>
+  import('./components/ApkAuthBridge').then((m) => ({ default: m.ApkAuthBridge }))
+);
 const HistoryView = lazy(() =>
   import('./components/HistoryView').then((m) => ({ default: m.HistoryView }))
 );
@@ -37,6 +41,16 @@ const EditSheet = lazy(() =>
 const ConfirmDialog = lazy(() =>
   import('./components/ConfirmDialog').then((m) => ({ default: m.ConfirmDialog }))
 );
+
+interface AndroidBridgeWindow extends Window {
+  AndroidBridge?: {
+    saveCsv?: (name: string, content: string) => boolean;
+    startGoogleLogin?: () => boolean;
+  };
+  __sohojHisabCompleteApkLogin?: (idToken: string, accessToken: string) => void;
+  __sohojHisabApkLoginError?: (reason: string) => void;
+  __sohojHisabPendingApkAuth?: { idToken: string; accessToken: string } | null;
+}
 
 const CLOUD_ENABLED_KEY = 'sohoj_hisab_cloud_active';
 type CloudSessionModule = typeof import('./services/cloudSession');
@@ -119,6 +133,21 @@ function TabLoadingFallback() {
 }
 
 export default function App() {
+  const apkAuthParams =
+    typeof window !== 'undefined' ? parseApkAuthParams(window.location.search) : null;
+
+  if (apkAuthParams) {
+    return (
+      <Suspense fallback={<TabLoadingFallback />}>
+        <ApkAuthBridge authState={apkAuthParams.state} />
+      </Suspense>
+    );
+  }
+
+  return <MainApp />;
+}
+
+function MainApp() {
   const [localState, setLocalState] = useState<LocalAppState>(() => loadLocalState());
   const [cloudEntries, setCloudEntries] = useState<LedgerEntry[] | null>(null);
   const [cloudTheme, setCloudTheme] = useState<ThemeId | null>(null);
@@ -257,7 +286,71 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authReady, uid]);
 
+  // Receive Google OAuth tokens back from Android APK Chrome Custom Tab deep link
+  useEffect(() => {
+    const win = window as AndroidBridgeWindow;
+
+    const completeLogin = async (idToken: string, accessToken: string) => {
+      setAuthBusy(true);
+      try {
+        setCloudRequested(true);
+        const mod = await loadCloudModule();
+        const signedInUser = await mod.completeApkGoogleLogin(
+          idToken || null,
+          accessToken || null
+        );
+        if (signedInUser) {
+          setSavedCloudSession(true);
+          setUser(signedInUser);
+          setAuthReady(true);
+          showToast('গুগল ক্লাউড সিঙ্ক চালু হয়েছে');
+        } else {
+          showToast('গুগল সাইন-ইন যাচাই করা যায়নি');
+        }
+      } catch {
+        showToast('গুগল সাইন-ইন সম্পন্ন হয়নি');
+      } finally {
+        setAuthBusy(false);
+      }
+    };
+
+    win.__sohojHisabCompleteApkLogin = (idToken: string, accessToken: string) => {
+      void completeLogin(idToken, accessToken);
+    };
+
+    win.__sohojHisabApkLoginError = (reason: string) => {
+      setAuthBusy(false);
+      if (reason === 'CANCELLED') {
+        showToast('সাইন-ইন বাতিল করা হয়েছে');
+      } else {
+        showToast('সাইন-ইন সম্পন্ন হয়নি, আবার চেষ্টা করুন');
+      }
+    };
+
+    if (win.__sohojHisabPendingApkAuth) {
+      const pending = win.__sohojHisabPendingApkAuth;
+      win.__sohojHisabPendingApkAuth = null;
+      void completeLogin(pending.idToken, pending.accessToken);
+    }
+
+    return () => {
+      delete win.__sohojHisabCompleteApkLogin;
+      delete win.__sohojHisabApkLoginError;
+    };
+  }, [loadCloudModule, showToast]);
+
   const handleSignIn = async () => {
+    const win = window as AndroidBridgeWindow;
+    if (win.AndroidBridge?.startGoogleLogin) {
+      setAuthBusy(true);
+      const launched = win.AndroidBridge.startGoogleLogin();
+      if (!launched) {
+        setAuthBusy(false);
+        showToast('ব্রাউজার খোলা যায়নি');
+      }
+      return;
+    }
+
     setAuthBusy(true);
     try {
       setCloudRequested(true);

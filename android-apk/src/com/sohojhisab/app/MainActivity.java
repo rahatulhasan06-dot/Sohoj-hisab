@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -21,21 +22,42 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
+import org.json.JSONObject;
+
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.SecureRandom;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
 public class MainActivity extends Activity {
 
-    private static final String VIRTUAL_HOST = "appassets.androidplatform.net";
+    // Matches the project's authorized Firebase Auth domain so signInWithCredential & IndexedDB persist natively.
+    private static final String VIRTUAL_HOST = "yodeling-amphora-tg33w.firebaseapp.com";
     private static final String START_URL = "https://" + VIRTUAL_HOST + "/index.html";
+    private static final String AUTH_BRIDGE_URL =
+            "https://ais-pre-5udxxwuhwisqfcb4pjvbcf-1019442351466.asia-east1.run.app/";
+
+    private static final String PREFS_AUTH = "sohoj_hisab_auth";
+    private static final String KEY_STATE = "pending_state";
+    private static final String KEY_EXPIRY = "pending_expiry";
+    private static final long AUTH_STATE_TTL_MS = 5L * 60L * 1000L;
+
+    private static final String EXTRA_CUSTOM_TABS_SESSION = "android.support.customtabs.extra.SESSION";
+    private static final String EXTRA_CUSTOM_TABS_TOOLBAR_COLOR = "android.support.customtabs.extra.TOOLBAR_COLOR";
 
     private WebView webView;
+    private boolean pageLoaded = false;
+    private boolean awaitingBrowserAuth = false;
+    private String pendingIdToken = null;
+    private String pendingAccessToken = null;
+    private String pendingAuthError = null;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
@@ -69,7 +91,15 @@ public class MainActivity extends Activity {
         webView.setWebViewClient(new LocalAssetWebViewClient());
 
         setContentView(webView);
+        handleAuthIntent(getIntent());
         webView.loadUrl(START_URL);
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleAuthIntent(intent);
     }
 
     @Override
@@ -85,6 +115,12 @@ public class MainActivity extends Activity {
         super.onResume();
         if (webView != null) {
             webView.onResume();
+        }
+        // If user closed the Chrome Custom Tab manually without returning via deep link, clear busy spinner.
+        if (awaitingBrowserAuth && pendingIdToken == null && pendingAccessToken == null && pendingAuthError == null) {
+            awaitingBrowserAuth = false;
+            clearPendingAuthState();
+            deliverAuthErrorToWeb("CANCELLED");
         }
     }
 
@@ -116,15 +152,158 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 
+    private void handleAuthIntent(Intent intent) {
+        if (intent == null || intent.getData() == null) return;
+        Uri data = intent.getData();
+        if (!"sohojhisab".equalsIgnoreCase(data.getScheme())
+                || !"auth-callback".equalsIgnoreCase(data.getHost())) {
+            return;
+        }
+
+        awaitingBrowserAuth = false;
+        Map<String, String> params = parseFragmentParams(data.getEncodedFragment());
+        if ("1".equals(params.get("cancelled"))) {
+            clearPendingAuthState();
+            deliverAuthErrorToWeb("CANCELLED");
+            return;
+        }
+
+        String returnedState = params.get("state");
+        String idToken = params.get("id_token");
+        String accessToken = params.get("access_token");
+
+        if (!consumeAndValidateState(returnedState)) {
+            deliverAuthErrorToWeb("INVALID_STATE");
+            return;
+        }
+
+        if ((idToken == null || idToken.isEmpty()) && (accessToken == null || accessToken.isEmpty())) {
+            deliverAuthErrorToWeb("MISSING_TOKEN");
+            return;
+        }
+
+        pendingIdToken = idToken != null ? idToken : "";
+        pendingAccessToken = accessToken != null ? accessToken : "";
+        pendingAuthError = null;
+        flushPendingAuthToWeb();
+    }
+
+    private Map<String, String> parseFragmentParams(String encodedFragment) {
+        Map<String, String> out = new HashMap<>();
+        if (encodedFragment == null || encodedFragment.isEmpty()) return out;
+        String[] pairs = encodedFragment.split("&");
+        for (String pair : pairs) {
+            int idx = pair.indexOf('=');
+            if (idx <= 0) continue;
+            try {
+                String k = URLDecoder.decode(pair.substring(0, idx), "UTF-8");
+                String v = URLDecoder.decode(pair.substring(idx + 1), "UTF-8");
+                out.put(k, v);
+            } catch (Exception ignored) {
+                // Ignore malformed fragment pairs
+            }
+        }
+        return out;
+    }
+
+    private String createAndStoreAuthState() {
+        byte[] bytes = new byte[24];
+        new SecureRandom().nextBytes(bytes);
+        StringBuilder sb = new StringBuilder(bytes.length * 2);
+        for (byte b : bytes) {
+            sb.append(String.format(Locale.US, "%02x", b & 0xff));
+        }
+        String state = sb.toString();
+        SharedPreferences prefs = getSharedPreferences(PREFS_AUTH, MODE_PRIVATE);
+        prefs.edit()
+                .putString(KEY_STATE, state)
+                .putLong(KEY_EXPIRY, System.currentTimeMillis() + AUTH_STATE_TTL_MS)
+                .apply();
+        return state;
+    }
+
+    private boolean consumeAndValidateState(String candidate) {
+        SharedPreferences prefs = getSharedPreferences(PREFS_AUTH, MODE_PRIVATE);
+        String expected = prefs.getString(KEY_STATE, null);
+        long expiry = prefs.getLong(KEY_EXPIRY, 0L);
+        clearPendingAuthState();
+
+        if (expected == null || candidate == null || System.currentTimeMillis() > expiry) {
+            return false;
+        }
+        return MessageDigest.isEqual(
+                expected.getBytes(StandardCharsets.UTF_8),
+                candidate.getBytes(StandardCharsets.UTF_8)
+        );
+    }
+
+    private void clearPendingAuthState() {
+        getSharedPreferences(PREFS_AUTH, MODE_PRIVATE)
+                .edit()
+                .remove(KEY_STATE)
+                .remove(KEY_EXPIRY)
+                .apply();
+    }
+
+    private void flushPendingAuthToWeb() {
+        if (!pageLoaded || webView == null) return;
+        if (pendingIdToken != null || pendingAccessToken != null) {
+            final String idTok = pendingIdToken != null ? pendingIdToken : "";
+            final String accTok = pendingAccessToken != null ? pendingAccessToken : "";
+            pendingIdToken = null;
+            pendingAccessToken = null;
+            final String js = "if (window.__sohojHisabCompleteApkLogin) {"
+                    + "window.__sohojHisabCompleteApkLogin(" + JSONObject.quote(idTok) + ", " + JSONObject.quote(accTok) + ");"
+                    + "} else {"
+                    + "window.__sohojHisabPendingApkAuth = { idToken: " + JSONObject.quote(idTok)
+                    + ", accessToken: " + JSONObject.quote(accTok) + " };"
+                    + "}";
+            runOnUiThread(() -> {
+                if (webView != null) {
+                    webView.evaluateJavascript(js, null);
+                }
+            });
+        } else if (pendingAuthError != null) {
+            final String err = pendingAuthError;
+            pendingAuthError = null;
+            deliverAuthErrorToWeb(err);
+        }
+    }
+
+    private void deliverAuthErrorToWeb(String reason) {
+        if (!pageLoaded || webView == null) {
+            pendingAuthError = reason;
+            return;
+        }
+        final String js = "if (window.__sohojHisabApkLoginError) {"
+                + "window.__sohojHisabApkLoginError(" + JSONObject.quote(reason) + ");"
+                + "}";
+        runOnUiThread(() -> {
+            if (webView != null) {
+                webView.evaluateJavascript(js, null);
+            }
+        });
+    }
+
     private class LocalAssetWebViewClient extends WebViewClient {
+        @Override
+        public void onPageFinished(WebView view, String url) {
+            super.onPageFinished(view, url);
+            pageLoaded = true;
+            flushPendingAuthToWeb();
+        }
+
         @Override
         public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
             if (request == null || request.getUrl() == null) {
                 return null;
             }
             Uri uri = request.getUrl();
-            if ("https".equalsIgnoreCase(uri.getScheme()) && VIRTUAL_HOST.equalsIgnoreCase(uri.getHost())) {
-                return serveAsset(uri.getPath());
+            String path = uri.getPath();
+            if ("https".equalsIgnoreCase(uri.getScheme())
+                    && VIRTUAL_HOST.equalsIgnoreCase(uri.getHost())
+                    && (path == null || !path.startsWith("/__/auth/"))) {
+                return serveAsset(path);
             }
             return super.shouldInterceptRequest(view, request);
         }
@@ -222,6 +401,37 @@ public class MainActivity extends Activity {
     }
 
     private class AndroidBridge {
+        @JavascriptInterface
+        public boolean startGoogleLogin() {
+            try {
+                final String state = createAndStoreAuthState();
+                final Uri authUri = Uri.parse(AUTH_BRIDGE_URL)
+                        .buildUpon()
+                        .appendQueryParameter("apk_auth", "1")
+                        .appendQueryParameter("state", state)
+                        .build();
+
+                runOnUiThread(() -> {
+                    try {
+                        awaitingBrowserAuth = true;
+                        Intent intent = new Intent(Intent.ACTION_VIEW, authUri);
+                        Bundle extras = new Bundle();
+                        extras.putBinder(EXTRA_CUSTOM_TABS_SESSION, null);
+                        intent.putExtras(extras);
+                        intent.putExtra(EXTRA_CUSTOM_TABS_TOOLBAR_COLOR, Color.parseColor("#006BE6"));
+                        startActivity(intent);
+                    } catch (Exception e) {
+                        awaitingBrowserAuth = false;
+                        clearPendingAuthState();
+                        deliverAuthErrorToWeb("LAUNCH_FAILED");
+                    }
+                });
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
         @JavascriptInterface
         public boolean saveCsv(String rawFilename, String content) {
             if (content == null) return false;
