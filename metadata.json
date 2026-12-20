@@ -1,0 +1,8 @@
+{
+  "name": "সহজ হিসাব — Sohoj Hisab",
+  "description": "আধুনিক লিকুইড গ্লাস ডিজাইনে দৈনিক, মাসিক ও বাৎসরিক পারিবারিক আয়-ব্যয়ের সহজ হিসাব ও ক্লাউড ব্যাকআপ অ্যাপ।",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

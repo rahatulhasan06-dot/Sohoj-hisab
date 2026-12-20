@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>সহজ হিসাব — Modern Liquid Glass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       CENTRALIZED LIQUID GLASS MOTION & CURATED AESTHETIC THEMES
+       ============================================================ */
+    :root {
+      --motion-micro: 150ms;
+      --motion-button: 130ms;
+      --motion-tab: 240ms;
+      --motion-panel: 320ms;
+      --motion-sheet: 380ms;
+      --ease-decel: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.2, 0.9, 0.28, 1.04);
+      --ease-sheet: cubic-bezier(0.16, 1, 0.3, 1);
+
+      /* Theme 1: Ocean Glass (Default — Crisp Glacial Sapphire) */
+      --bg-top: #e8f1fb;
+      --bg-mid: #f3f7fc;
+      --bg-bottom: #dce8f8;
+      --glow-1: rgba(0, 122, 255, 0.22);
+      --glow-2: rgba(94, 92, 230, 0.16);
+      --glow-3: rgba(50, 173, 230, 0.14);
+
+      --glass-primary: rgba(255, 255, 255, 0.78);
+      --glass-secondary: rgba(255, 255, 255, 0.62);
+      --glass-tinted: rgba(0, 114, 245, 0.13);
+      --glass-solid: rgba(255, 255, 255, 0.94);
+
+      --border-top: rgba(255, 255, 255, 0.96);
+      --border-subtle: rgba(15, 23, 42, 0.10);
+      --specular: rgba(255, 255, 255, 0.65);
+      --shadow-primary: 0 16px 40px rgba(15, 23, 42, 0.09), 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.03);
+      --scrim: rgba(15, 23, 42, 0.32);
+
+      --text-primary: #0b1324;
+      --text-secondary: #334155;
+      --text-tertiary: #64748b;
+
+      --accent: #006be6;
+      --accent-soft: rgba(0, 107, 230, 0.16);
+      --accent-grad: linear-gradient(135deg, #007aff 0%, #3b5bdb 100%);
+      --income: #0f8a4b;
+      --expense: #d63031;
+      --save-grad: linear-gradient(135deg, #129452 0%, #0b7240 100%);
+    }
+
+    /* Theme 2: Sage Emerald (Calm Botanical Glass) */
+    [data-theme="sage"] {
+      --bg-top: #e6f4ee;
+      --bg-mid: #f2f8f5;
+      --bg-bottom: #d8ece3;
+      --glow-1: rgba(16, 155, 98, 0.22);
+      --glow-2: rgba(20, 184, 166, 0.16);
+      --glow-3: rgba(132, 204, 22, 0.12);
+
+      --glass-primary: rgba(255, 255, 255, 0.80);
+      --glass-secondary: rgba(255, 255, 255, 0.65);
+      --glass-tinted: rgba(13, 138, 86, 0.14);
+      --glass-solid: rgba(255, 255, 255, 0.95);
+
+      --accent: #0d8a56;
+      --accent-soft: rgba(13, 138, 86, 0.18);
+      --accent-grad: linear-gradient(135deg, #10a367 0%, #0a6e47 100%);
+      --income: #0d8a56;
+      --expense: #c93b3b;
+      --save-grad: linear-gradient(135deg, #10a367 0%, #0a6e47 100%);
+    }
+
+    /* Theme 3: Warm Sand (Editorial Champagne & Terracotta) */
+    [data-theme="sand"] {
+      --bg-top: #f9efe6;
+      --bg-mid: #fbf6f1;
+      --bg-bottom: #f2e2d3;
+      --glow-1: rgba(217, 119, 6, 0.20);
+      --glow-2: rgba(234, 88, 12, 0.14);
+      --glow-3: rgba(190, 24, 93, 0.09);
+
+      --glass-primary: rgba(255, 252, 248, 0.82);
+      --glass-secondary: rgba(255, 252, 248, 0.66);
+      --glass-tinted: rgba(194, 88, 22, 0.14);
+      --glass-solid: rgba(255, 253, 250, 0.96);
+
+      --text-primary: #1f1712;
+      --text-secondary: #57463a;
+      --text-tertiary: #7c695b;
+
+      --accent: #c25816;
+      --accent-soft: rgba(194, 88, 22, 0.18);
+      --accent-grad: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      --income: #15803d;
+      --expense: #c62828;
+      --save-grad: linear-gradient(135deg, #15803d 0%, #166534 100%);
+    }
+
+    /* Theme 4: Midnight Obsidian (Atmospheric Dark Liquid Glass) */
+    [data-theme="midnight"] {
+      --bg-top: #070b14;
+      --bg-mid: #0d1424;
+      --bg-bottom: #060911;
+      --glow-1: rgba(56, 189, 248, 0.20);
+      --glow-2: rgba(129, 140, 248, 0.18);
+      --glow-3: rgba(52, 211, 153, 0.11);
+
+      --glass-primary: rgba(24, 34, 54, 0.78);
+      --glass-secondary: rgba(20, 29, 46, 0.64);
+      --glass-tinted: rgba(56, 189, 248, 0.20);
+      --glass-solid: rgba(18, 26, 42, 0.96);
+
+      --border-top: rgba(255, 255, 255, 0.22);
+      --border-subtle: rgba(255, 255, 255, 0.11);
+      --specular: rgba(255, 255, 255, 0.16);
+      --shadow-primary: 0 20px 48px rgba(0, 0, 0, 0.50);
+      --shadow-card: 0 10px 26px rgba(0, 0, 0, 0.34);
+      --scrim: rgba(0, 0, 0, 0.58);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-tertiary: #94a3b8;
+
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.22);
+      --accent-grad: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+      --income: #34d399;
+      --expense: #fb7185;
+      --save-grad: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Noto Sans Bengali', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-primary);
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      font-size: 16px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      transition: background 360ms var(--ease-decel), color 260ms ease;
+    }
+
+    /* Layered Ambient Orbs with Restrained Scroll Parallax */
+    .ambient {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(76px);
+      will-change: transform;
+      transition: background 420ms ease, transform 160ms linear;
+    }
+    .orb-1 { width: 420px; height: 420px; top: -110px; left: -90px; background: var(--glow-1); }
+    .orb-2 { width: 460px; height: 460px; bottom: -140px; right: -100px; background: var(--glow-2); }
+    .orb-3 { width: 320px; height: 320px; top: 38%; left: 52%; background: var(--glow-3); }
+
+    .container {
+      position: relative; z-index: 1;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 16px 16px 120px;
+    }
+
+    /* ============================================================
+       LIQUID GLASS MATERIAL HIERARCHY & SPECULAR SHEEN
+       ============================================================ */
+    .glass-primary {
+      background: var(--glass-primary);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1.5px solid var(--border-subtle);
+      box-shadow: inset 0 1px 0 var(--border-top), var(--shadow-primary);
+      border-radius: 26px;
+    }
+
+    .glass-card {
+      background: var(--glass-secondary);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1.5px solid var(--border-subtle);
+      box-shadow: inset 0 1px 0 var(--border-top), var(--shadow-card);
+      border-radius: 22px;
+    }
+
+    .glass-solid {
+      background: var(--glass-solid);
+      backdrop-filter: blur(24px) saturate(170%);
+      -webkit-backdrop-filter: blur(24px) saturate(170%);
+      border: 1.5px solid var(--border-subtle);
+      box-shadow: inset 0 1px 0 var(--border-top), var(--shadow-primary);
+      border-radius: 26px;
+    }
+
+    .specular {
+      position: relative; overflow: hidden;
+    }
+    .specular::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--specular), transparent 70%);
+      transition: opacity var(--motion-micro) ease;
+    }
+    .specular:hover::after, .specular:active::after { opacity: 1; }
+
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.975); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .panel-in { animation: panelIn var(--motion-panel) var(--ease-decel) both; }
+    .d1 { animation-delay: 25ms; }
+    .d2 { animation-delay: 55ms; }
+    .d3 { animation-delay: 85ms; }
+
+    /* ============================================================
+       HEADER & LIVE THEME SWATCHES
+       ============================================================ */
+    .top-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .brand-row { display: flex; align-items: center; gap: 11px; }
+    .brand-badge {
+      width: 42px; height: 42px; border-radius: 14px;
+      background: var(--accent-grad); color: #fff;
+      display: grid; place-items: center; font-size: 20px; font-weight: 700;
+      box-shadow: 0 8px 20px var(--accent-soft);
+    }
+    .app-title { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
+    .today-sub { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+
+    /* Interactive 4-Theme Pill Switcher */
+    .theme-dock {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 7px; border-radius: 99px;
+    }
+    .theme-dot {
+      width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent;
+      cursor: pointer; position: relative;
+      transition: transform var(--motion-button) var(--ease-spring), border-color var(--motion-micro);
+    }
+    .theme-dot:active { transform: scale(0.88); }
+    .theme-dot.active {
+      transform: scale(1.12);
+      border-color: var(--text-primary);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+    }
+
+    /* Live Hero Strip on Home */
+    .hero-strip {
+      padding: 16px 20px; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .hero-lbl { font-size: 13.5px; font-weight: 600; color: var(--text-secondary); }
+    .hero-amt { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin-top: 2px; }
+    .hero-pill {
+      padding: 8px 13px; border-radius: 14px;
+      background: var(--glass-tinted); color: var(--accent);
+      font-size: 13.5px; font-weight: 700; text-align: right;
+    }
+
+    /* Big Expense / Income Switcher */
+    .type-toggle {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      padding: 5px; border-radius: 18px; margin-bottom: 16px;
+      position: relative;
+    }
+    .type-btn {
+      padding: 12px 10px; border-radius: 14px; border: none;
+      background: transparent; color: var(--text-secondary);
+      font-family: inherit; font-size: 16.5px; font-weight: 700;
+      cursor: pointer;
+      transition: all var(--motion-micro) var(--ease-spring);
+    }
+    .type-btn:active { transform: scale(0.97); }
+    .type-btn.active-expense {
+      background: linear-gradient(135deg, #e53935 0%, #c62828 100%);
+      color: #fff; box-shadow: 0 6px 18px rgba(214, 48, 49, 0.30);
+    }
+    .type-btn.active-income {
+      background: var(--save-grad);
+      color: #fff; box-shadow: 0 6px 18px rgba(15, 138, 75, 0.30);
+    }
+
+    /* Step Labels */
+    .step-label {
+      font-size: 16px; font-weight: 700; color: var(--text-primary);
+      margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+    }
+    .step-num {
+      width: 26px; height: 26px; border-radius: 9px;
+      background: var(--accent-grad); color: #fff;
+      display: inline-grid; place-items: center; font-size: 14px; font-weight: 700;
+      box-shadow: 0 4px 10px var(--accent-soft);
+    }
+
+    /* Category Grid */
+    .cat-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px;
+    }
+    @media (max-width: 390px) { .cat-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .cat-tile {
+      padding: 13px 8px; border-radius: 20px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--glass-secondary); color: var(--text-primary);
+      font-family: inherit;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      cursor: pointer; text-align: center; min-height: 84px;
+      box-shadow: inset 0 1px 0 var(--border-top), var(--shadow-card);
+      transition: transform var(--motion-button) var(--ease-spring), border-color var(--motion-micro), background var(--motion-micro), box-shadow var(--motion-micro);
+    }
+    .cat-tile:hover { transform: translateY(-2px); }
+    .cat-tile:active { transform: scale(0.95); }
+    .cat-tile.selected {
+      background: var(--glass-tinted);
+      border-color: var(--accent);
+      box-shadow: inset 0 1px 0 var(--border-top), 0 0 0 3px var(--accent-soft), var(--shadow-card);
+    }
+    .cat-emoji { font-size: 26px; line-height: 1; }
+    .cat-name { font-size: 14.5px; font-weight: 700; line-height: 1.25; }
+
+    /* Subcategories Box */
+    .subcat-box { padding: 16px; margin-bottom: 16px; }
+    .subcat-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sub-chip {
+      padding: 10px 15px; border-radius: 14px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--glass-solid); color: var(--text-primary);
+      font-family: inherit; font-size: 15.5px; font-weight: 600;
+      cursor: pointer;
+      transition: transform var(--motion-button) var(--ease-spring), all var(--motion-micro);
+    }
+    .sub-chip:active { transform: scale(0.94); }
+    .sub-chip.selected {
+      background: var(--accent-grad); color: #fff; border-color: transparent;
+      box-shadow: 0 6px 16px var(--accent-soft);
+    }
+
+    /* Amount Card */
+    .amount-card { padding: 18px; margin-bottom: 16px; }
+    .amount-input-row {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--glass-solid);
+      border: 2px solid var(--border-subtle);
+      border-radius: 18px; padding: 6px 14px;
+      transition: border-color var(--motion-micro), box-shadow var(--motion-micro);
+    }
+    .amount-input-row:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .taka-sign { font-size: 32px; font-weight: 700; color: var(--accent); }
+    .big-amount-input {
+      width: 100%; border: none; background: transparent; outline: none;
+      color: var(--text-primary); font-family: inherit;
+      font-size: 34px; font-weight: 700; padding: 8px 0;
+    }
+    .clear-amt-btn {
+      border: none; background: var(--glass-tinted); color: var(--accent);
+      width: 34px; height: 34px; border-radius: 11px; font-size: 15px; font-weight: 700;
+      cursor: pointer; flex-shrink: 0;
+    }
+
+    .quick-taka-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    .quick-btn {
+      padding: 11px 6px; border-radius: 13px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--glass-solid); color: var(--text-primary);
+      font-family: inherit; font-size: 15px; font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--motion-button) var(--ease-spring), background var(--motion-micro);
+    }
+    .quick-btn:active { transform: scale(0.94); background: var(--glass-tinted); }
+
+    .text-input {
+      width: 100%; padding: 12px 14px; border-radius: 14px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--glass-solid); color: var(--text-primary);
+      font-family: inherit; font-size: 15.5px; outline: none;
+      transition: border-color var(--motion-micro), box-shadow var(--motion-micro);
+    }
+    .text-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+    .auto-date-hint {
+      margin-top: 10px; font-size: 13.5px; font-weight: 600; color: var(--income);
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    /* Giant Modern Save Button */
+    .save-btn {
+      width: 100%; padding: 18px 20px; border-radius: 22px; border: none;
+      background: var(--save-grad); color: #fff;
+      font-family: inherit; font-size: 19px; font-weight: 700;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 12px 26px rgba(15, 138, 75, 0.30);
+      transition: transform var(--motion-button) var(--ease-spring), filter var(--motion-micro);
+    }
+    .save-btn:hover { filter: brightness(1.05); }
+    .save-btn:active { transform: scale(0.97); }
+
+    /* History Rows with Smooth Accordion Expansion */
+    .summary-grid-3 {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px;
+    }
+    .stat-tile {
+      padding: 14px 10px; text-align: center; border-radius: 20px; cursor: pointer;
+      transition: transform var(--motion-button) var(--ease-spring), border-color var(--motion-micro);
+    }
+    .stat-tile:active { transform: scale(0.96); }
+    .stat-tile.active { border-color: var(--accent); background: var(--glass-tinted); }
+    .sum-label { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+    .sum-val { font-size: 19px; font-weight: 700; margin-top: 3px; }
+    .text-exp { color: var(--expense); }
+    .text-inc { color: var(--income); }
+
+    .day-heading {
+      font-size: 14.5px; font-weight: 700; color: var(--text-secondary);
+      margin: 16px 4px 8px; display: flex; justify-content: space-between;
+    }
+    .entry-card {
+      padding: 14px 16px; margin-bottom: 10px; cursor: pointer;
+      transition: transform var(--motion-button) var(--ease-spring);
+    }
+    .entry-card:active { transform: scale(0.985); }
+    .entry-top { display: flex; align-items: center; gap: 12px; }
+    .entry-icon {
+      width: 46px; height: 46px; border-radius: 15px;
+      background: var(--glass-tinted);
+      display: grid; place-items: center; font-size: 22px; flex-shrink: 0;
+    }
+    .entry-main { flex: 1; min-width: 0; }
+    .entry-title { font-size: 16.5px; font-weight: 700; }
+    .entry-sub { font-size: 13.5px; color: var(--text-secondary); margin-top: 2px; }
+    .entry-amt { font-size: 18px; font-weight: 700; text-align: right; flex-shrink: 0; }
+
+    .accordion-wrap {
+      display: grid; grid-template-rows: 0fr; opacity: 0;
+      transition: grid-template-rows var(--motion-panel) var(--ease-decel), opacity var(--motion-micro) ease;
+    }
+    .entry-card.expanded .accordion-wrap { grid-template-rows: 1fr; opacity: 1; }
+    .accordion-inner { overflow: hidden; }
+    .accordion-body {
+      margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-subtle);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+
+    /* Interactive Donut Chart & Progress Bars */
+    .donut-wrap {
+      display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .donut-box { position: relative; width: 172px; height: 172px; flex-shrink: 0; }
+    .donut-center {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      pointer-events: none; text-align: center;
+    }
+    .donut-arc, .pie-wedge {
+      cursor: pointer;
+      transition: transform 200ms var(--ease-spring), stroke-width 180ms ease, opacity 180ms ease;
+      transform-origin: 90px 90px;
+    }
+    .pie-wedge:hover, .pie-wedge.selected {
+      transform: scale(1.045);
+    }
+    .cat-dash-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .cat-dash-card {
+      padding: 13px 15px;
+      border-radius: 18px;
+      cursor: pointer;
+      transition: transform var(--motion-button) var(--ease-spring), border-color var(--motion-micro);
+    }
+    .cat-dash-card:active { transform: scale(0.985); }
+    .cat-dash-card.selected {
+      border-color: var(--accent);
+      background: var(--glass-tinted);
+    }
+    .cat-dash-cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+    .mini-lbl { font-size: 11.5px; font-weight: 600; color: var(--text-tertiary); }
+    .mini-val { font-size: 14.5px; font-weight: 700; margin-top: 2px; }
+    .bar-track {
+      width: 100%; height: 9px; border-radius: 99px;
+      background: rgba(100, 116, 139, 0.18); overflow: hidden; margin-top: 7px;
+    }
+    .bar-fill {
+      height: 100%; border-radius: 99px;
+      transition: width 460ms var(--ease-decel);
+    }
+
+    /* Floating Bottom Navigation */
+    .bottom-nav-wrap {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+      display: flex; justify-content: center; pointer-events: none;
+    }
+    .bottom-nav {
+      pointer-events: auto; width: 100%; max-width: 520px;
+      padding: 6px; border-radius: 28px; position: relative;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+    }
+    .nav-indicator {
+      position: absolute; top: 6px; bottom: 6px; left: 6px;
+      width: calc((100% - 12px) / 3); border-radius: 22px;
+      background: var(--glass-tinted);
+      border: 1.5px solid var(--accent-soft);
+      transition: transform var(--motion-tab) var(--ease-spring);
+      pointer-events: none;
+    }
+    .nav-btn {
+      position: relative; z-index: 1; padding: 10px 6px;
+      border: none; background: transparent; color: var(--text-secondary);
+      font-family: inherit; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      cursor: pointer; font-size: 14px; font-weight: 700;
+      transition: color var(--motion-micro), transform var(--motion-button) var(--ease-spring);
+    }
+    .nav-btn.active { color: var(--accent); }
+    .nav-btn:active { transform: scale(0.95); }
+
+    /* Floating Edit Sheet */
+    .sheet-backdrop {
+      position: fixed; inset: 0; z-index: 70;
+      background: var(--scrim); opacity: 0; pointer-events: none;
+      display: flex; align-items: flex-end; justify-content: center;
+      transition: opacity 280ms ease;
+    }
+    .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+    .sheet-panel {
+      width: 100%; max-width: 520px; padding: 14px 20px 26px;
+      border-radius: 28px 28px 0 0;
+      transform: translateY(104%);
+      transition: transform var(--motion-sheet) var(--ease-sheet);
+    }
+    .sheet-backdrop.open .sheet-panel { transform: translateY(0); }
+    .sheet-handle {
+      width: 42px; height: 4px; border-radius: 99px;
+      background: rgba(100, 116, 139, 0.40); margin: 0 auto 14px;
+    }
+
+    /* Buttons & Toast */
+    .util-btn {
+      padding: 10px 14px; border-radius: 13px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--glass-solid); color: var(--text-primary);
+      font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer;
+      transition: transform var(--motion-button) var(--ease-spring);
+    }
+    .util-btn:active { transform: scale(0.95); }
+    .util-btn.primary { background: var(--accent-grad); color: #fff; border-color: transparent; }
+    .util-btn.danger {
+      color: var(--expense); border-color: rgba(214, 48, 49, 0.28);
+      background: rgba(214, 48, 49, 0.10);
+    }
+
+    .toast {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-90px);
+      z-index: 90; padding: 12px 18px; border-radius: 18px;
+      display: flex; align-items: center; gap: 12px;
+      font-size: 15.5px; font-weight: 700; opacity: 0; pointer-events: none;
+      transition: transform 280ms var(--ease-spring), opacity 180ms ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1" id="orb1"></div>
+    <div class="orb orb-2" id="orb2"></div>
+    <div class="orb orb-3" id="orb3"></div>
+  </div>
+
+  <div class="toast glass-primary" id="toast" role="status" aria-live="polite">
+    <span id="toastMsg">সেভ হয়েছে</span>
+    <button class="util-btn primary" id="toastUndo" style="display:none; padding:6px 11px; font-size:13.5px;">ফেরত আনুন</button>
+  </div>
+
+  <main class="container" id="appRoot"></main>
+
+  <!-- Floating Edit Sheet -->
+  <div class="sheet-backdrop" id="editBackdrop" aria-hidden="true">
+    <div class="sheet-panel glass-solid" id="editPanel">
+      <div class="sheet-handle"></div>
+      <div id="editContent"></div>
+    </div>
+  </div>
+
+  <div class="bottom-nav-wrap">
+    <nav class="bottom-nav glass-primary" aria-label="মূল মেনু">
+      <div class="nav-indicator" id="navIndicator"></div>
+      <button class="nav-btn active" data-tab="add">
+        <span style="font-size:20px; line-height:1;">✏️</span>
+        <span>হিসাব লিখুন</span>
+      </button>
+      <button class="nav-btn" data-tab="history">
+        <span style="font-size:20px; line-height:1;">📋</span>
+        <span>তালিকা</span>
+      </button>
+      <button class="nav-btn" data-tab="summary">
+        <span style="font-size:20px; line-height:1;">📊</span>
+        <span>মোট হিসাব</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "sohoj_hisab_parents_v1";
+
+      const THEMES = [
+        { id: "ocean", label: "সাগর", swatch: "linear-gradient(135deg, #38bdf8, #006be6)" },
+        { id: "sage", label: "সবুজ", swatch: "linear-gradient(135deg, #34d399, #0d8a56)" },
+        { id: "sand", label: "সন্ধ্যা", swatch: "linear-gradient(135deg, #f59e0b, #c25816)" },
+        { id: "midnight", label: "রাত", swatch: "linear-gradient(135deg, #1e293b, #020617)" }
+      ];
+
+      const CAT_COLORS = {
+        bazar: "#0ea5e9", vara: "#6366f1", basha_vara: "#8b5cf6", current_bill: "#f59e0b",
+        bua_bill: "#ec4899", wifi_bill: "#14b8a6", medicine: "#ef4444", rahat: "#3b82f6",
+        ratul: "#10b981", bank_loan: "#f97316", market: "#a855f7", other: "#64748b"
+      };
+
+      const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+      const BN_MONTHS = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
+
+      function toBanglaDigits(str) {
+        return String(str).replace(/\d/g, d => BN_DIGITS[Number(d)]);
+      }
+      function normalizeDigits(str) {
+        let out = String(str || "");
+        BN_DIGITS.forEach((bn, idx) => { out = out.split(bn).join(String(idx)); });
+        return out.replace(/[^\d.]/g, "");
+      }
+      function formatTaka(amount) {
+        const rounded = Math.round(Number(amount) || 0);
+        const formatted = new Intl.NumberFormat("en-IN").format(Math.abs(rounded));
+        return `${rounded < 0 ? "-" : ""}৳ ${toBanglaDigits(formatted)}`;
+      }
+      function todayISO() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      }
+      function currentTimeBangla() {
+        const d = new Date();
+        let h = d.getHours();
+        const min = String(d.getMinutes()).padStart(2, "0");
+        const period = h < 12 ? "সকাল" : (h < 17 ? "দুপুর" : (h < 20 ? "সন্ধ্যা" : "রাত"));
+        h = h % 12 || 12;
+        return `${period} ${toBanglaDigits(h)}:${toBanglaDigits(min)}`;
+      }
+      function formatBanglaDate(isoDate) {
+        const parts = String(isoDate).split("-").map(Number);
+        if (parts.length !== 3) return isoDate;
+        const [y, m, d] = parts;
+        const label = `${toBanglaDigits(d)} ${BN_MONTHS[(m - 1) % 12]} ${toBanglaDigits(y)}`;
+        return isoDate === todayISO() ? `আজ, ${label}` : label;
+      }
+
+      const EXPENSE_CATEGORIES = [
+        {
+          id: "bazar", name: "বাজার", emoji: "🛒",
+          subcategories: [
+            "চাল", "ডাল", "মাছ", "শাক", "শিম", "পেপে", "ফুলকপি",
+            "সোসা", "লবণ", "মুরগি", "মুরগির পা", "মশল্লা", "আটা", "কয়েল", "অন্যান্য"
+          ]
+        },
+        { id: "vara", name: "ভাড়া", emoji: "🚌", subcategories: [] },
+        { id: "basha_vara", name: "বাসা ভাড়া", emoji: "🏠", subcategories: [] },
+        { id: "current_bill", name: "কারেন্ট বিল", emoji: "💡", subcategories: [] },
+        { id: "bua_bill", name: "কাজের বুয়া বিল", emoji: "🧹", subcategories: [] },
+        { id: "wifi_bill", name: "WIFI বিল", emoji: "📶", subcategories: [] },
+        { id: "medicine", name: "ওষুধ (Medicine)", emoji: "💊", subcategories: [] },
+        { id: "rahat", name: "রাহাত (Rahat)", emoji: "👤", subcategories: [] },
+        { id: "ratul", name: "রাতুল (Ratul)", emoji: "👤", subcategories: [] },
+        { id: "bank_loan", name: "ব্যাংক লোন", emoji: "🏦", subcategories: [] },
+        { id: "market", name: "মার্কেট (Market)", emoji: "🛍️", subcategories: [] },
+        { id: "other", name: "অন্যান্য", emoji: "📝", subcategories: [] }
+      ];
+
+      const INCOME_CATEGORIES = [
+        { id: "inc_rahat", name: "রাহাত দিয়েছে", emoji: "💵", subcategories: [] },
+        { id: "inc_ratul", name: "রাতুল দিয়েছে", emoji: "💵", subcategories: [] },
+        { id: "inc_vara", name: "ভাড়া বাবদ আয়", emoji: "🏠", subcategories: [] },
+        { id: "inc_bank", name: "ব্যাংক / পেনশন", emoji: "🏦", subcategories: [] },
+        { id: "inc_other", name: "অন্যান্য জমা", emoji: "✨", subcategories: [] }
+      ];
+
+      function defaultState() {
+        const today = todayISO();
+        return {
+          theme: "ocean",
+          customBazarItems: [],
+          entries: [
+            { id: 1, type: "EXPENSE", categoryId: "bazar", categoryName: "বাজার", subcategory: "চাল", emoji: "🛒", amount: 750, note: "১০ কেজি চাল", date: today, time: "সকাল ৯:৩০" },
+            { id: 2, type: "EXPENSE", categoryId: "bazar", categoryName: "বাজার", subcategory: "মাছ", emoji: "🛒", amount: 600, note: "", date: today, time: "সকাল ৯:৪৫" },
+            { id: 3, type: "EXPENSE", categoryId: "current_bill", categoryName: "কারেন্ট বিল", subcategory: "", emoji: "💡", amount: 1200, note: "এই মাসের বিল", date: today, time: "দুপুর ১২:১০" }
+          ]
+        };
+      }
+
+      let state = loadState();
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed.theme === "light") parsed.theme = "ocean";
+            if (parsed.theme === "dark") parsed.theme = "midnight";
+            return parsed;
+          }
+        } catch (_) {}
+        return defaultState();
+      }
+      function persist() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+
+      const ui = {
+        tab: "add",
+        entryType: "EXPENSE",
+        selectedCategoryId: "bazar",
+        selectedSubcategory: "চাল",
+        otherSubText: "",
+        amountRaw: "",
+        noteRaw: "",
+        customSubInput: "",
+        historyPeriod: "ALL",
+        historySearch: "",
+        expandedId: null,
+        summaryPeriod: "MONTHLY",
+        chartMode: "PIE",
+        drillCategoryName: null,
+        lastDeleted: null
+      };
+
+      const TABS = ["add", "history", "summary"];
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", state.theme || "ocean");
+      }
+
+      function escapeHtml(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      let toastTimer = null;
+      function showToast(msg, showUndo = false) {
+        const toast = document.getElementById("toast");
+        document.getElementById("toastMsg").textContent = msg;
+        const undoBtn = document.getElementById("toastUndo");
+        undoBtn.style.display = showUndo ? "inline-block" : "none";
+        undoBtn.onclick = showUndo ? () => {
+          if (ui.lastDeleted) {
+            state.entries.unshift(ui.lastDeleted);
+            ui.lastDeleted = null;
+            persist();
+            render();
+            toast.classList.remove("show");
+          }
+        } : null;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 3600);
+      }
+
+      function bindSpecular() {
+        document.querySelectorAll(".specular").forEach(el => {
+          el.addEventListener("pointermove", e => {
+            const r = el.getBoundingClientRect();
+            el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+            el.style.setProperty("--my", `${e.clientY - r.top}px`);
+          });
+        });
+      }
+
+      function animateTakaCounters() {
+        document.querySelectorAll("[data-anim-taka]").forEach(el => {
+          const target = Number(el.getAttribute("data-anim-taka")) || 0;
+          const dur = 320;
+          const t0 = performance.now();
+          function step(now) {
+            const p = Math.min(1, (now - t0) / dur);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = formatTaka(Math.round(target * eased));
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }
+
+      function renderThemeDock() {
+        return `
+          <div class="glass-card theme-dock" title="থিম রঙ পরিবর্তন করুন">
+            ${THEMES.map(t => `
+              <button type="button" class="theme-dot ${state.theme === t.id ? "active" : ""}"
+                data-set-theme="${t.id}" title="${t.label}" aria-label="${t.label} থিম"
+                style="background:${t.swatch};"></button>
+            `).join("")}
+          </div>`;
+      }
+
+      function bindThemeDots() {
+        document.querySelectorAll("[data-set-theme]").forEach(btn => {
+          btn.onclick = () => {
+            state.theme = btn.getAttribute("data-set-theme");
+            applyTheme(); persist(); render();
+          };
+        });
+      }
+
+      function updateNav() {
+        const idx = TABS.indexOf(ui.tab);
+        document.getElementById("navIndicator").style.transform = `translateX(${idx * 100}%)`;
+        document.querySelectorAll(".nav-btn").forEach(b => {
+          b.classList.toggle("active", b.getAttribute("data-tab") === ui.tab);
+        });
+      }
+
+      /* ============================================================
+         EDIT SHEET FOR EXISTING ENTRIES
+         ============================================================ */
+      const editBackdrop = document.getElementById("editBackdrop");
+      const editContent = document.getElementById("editContent");
+      function openEditSheet(entry) {
+        editContent.innerHTML = `
+          <div style="font-size:19px; font-weight:700; margin-bottom:14px;">হিসাব এডিট করুন — ${escapeHtml(entry.categoryName)}</div>
+          <div style="margin-bottom:12px;">
+            <div style="font-size:14px; font-weight:600; color:var(--text-secondary); margin-bottom:6px;">টাকার পরিমাণ (৳)</div>
+            <input type="text" inputmode="decimal" class="text-input" id="editAmtInput" style="font-size:24px; font-weight:700;" value="${entry.amount}" />
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="font-size:14px; font-weight:600; color:var(--text-secondary); margin-bottom:6px;">নোট</div>
+            <input type="text" class="text-input" id="editNoteInput" value="${escapeHtml(entry.note || "")}" placeholder="নোট লিখুন" />
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button type="button" class="util-btn" id="cancelEditBtn" style="flex:1;">বাতিল</button>
+            <button type="button" class="util-btn primary" id="saveEditBtn" style="flex:1.4;">পরিবর্তন সেভ করুন</button>
+          </div>`;
+        editBackdrop.classList.add("open");
+        editBackdrop.setAttribute("aria-hidden", "false");
+        document.getElementById("cancelEditBtn").onclick = closeEditSheet;
+        document.getElementById("saveEditBtn").onclick = () => {
+          const val = Number(normalizeDigits(document.getElementById("editAmtInput").value));
+          if (!val || val <= 0) { showToast("সঠিক টাকা লিখুন"); return; }
+          entry.amount = Math.round(val);
+          entry.note = document.getElementById("editNoteInput").value.trim();
+          persist(); closeEditSheet(); render();
+          showToast("হিসাব আপডেট হয়েছে");
+        };
+      }
+      function closeEditSheet() {
+        editBackdrop.classList.remove("open");
+        editBackdrop.setAttribute("aria-hidden", "true");
+      }
+      editBackdrop.addEventListener("click", e => { if (e.target === editBackdrop) closeEditSheet(); });
+
+      /* ============================================================
+         TAB 1: হিসাব লিখুন
+         ============================================================ */
+      function renderAddScreen(root) {
+        const categories = ui.entryType === "EXPENSE" ? EXPENSE_CATEGORIES : INCOME_CATEGORIES;
+        const activeCat = categories.find(c => c.id === ui.selectedCategoryId) || categories[0];
+        ui.selectedCategoryId = activeCat.id;
+
+        const allBazarSubs = activeCat.id === "bazar"
+          ? [...activeCat.subcategories.filter(s => s !== "অন্যান্য"), ...(state.customBazarItems || []), "অন্যান্য"]
+          : [];
+
+        const today = todayISO();
+        const todayEntries = state.entries.filter(e => e.date === today);
+        const todayExpense = todayEntries.filter(e => e.type === "EXPENSE").reduce((s, e) => s + e.amount, 0);
+
+        const activeSubLabel = ui.selectedSubcategory === "অন্যান্য" && ui.otherSubText.trim()
+          ? ui.otherSubText.trim()
+          : ui.selectedSubcategory;
+
+        root.innerHTML = `
+          <div class="top-bar panel-in">
+            <div class="brand-row">
+              <div class="brand-badge">৳</div>
+              <div>
+                <div class="app-title">সহজ হিসাব</div>
+                <div class="today-sub">${formatBanglaDate(today)}</div>
+              </div>
+            </div>
+            ${renderThemeDock()}
+          </div>
+
+          <div class="glass-primary specular hero-strip panel-in d1">
+            <div>
+              <div class="hero-lbl">আজকের মোট খরচ</div>
+              <div class="hero-amt text-exp" data-anim-taka="${todayExpense}">${formatTaka(todayExpense)}</div>
+            </div>
+            <div class="hero-pill">
+              আজ ${toBanglaDigits(todayEntries.length)}টি হিসাব
+            </div>
+          </div>
+
+          <div class="glass-card type-toggle panel-in d1">
+            <button type="button" class="type-btn ${ui.entryType === "EXPENSE" ? "active-expense" : ""}" id="btnTypeExpense">➖ খরচ</button>
+            <button type="button" class="type-btn ${ui.entryType === "INCOME" ? "active-income" : ""}" id="btnTypeIncome">➕ আয় / জমা</button>
+          </div>
+
+          <div class="step-label panel-in d2">
+            <span class="step-num">১</span>
+            <span>কী বাবদ ${ui.entryType === "EXPENSE" ? "খরচ" : "জমা"}? বেছে নিন</span>
+          </div>
+
+          <div class="cat-grid panel-in d2">
+            ${categories.map(c => `
+              <button type="button" class="cat-tile specular ${c.id === activeCat.id ? "selected" : ""}" data-cat-id="${c.id}">
+                <span class="cat-emoji">${c.emoji}</span>
+                <span class="cat-name">${escapeHtml(c.name)}</span>
+              </button>`).join("")}
+          </div>
+
+          ${allBazarSubs.length > 0 ? `
+            <div class="glass-card subcat-box panel-in d2">
+              <div class="step-label" style="margin-bottom:12px;">
+                <span class="step-num">২</span>
+                <span>বাজারের কোন জিনিস?</span>
+              </div>
+              <div class="subcat-grid">
+                ${allBazarSubs.map(sub => `
+                  <button type="button" class="sub-chip ${ui.selectedSubcategory === sub ? "selected" : ""}" data-sub-name="${escapeHtml(sub)}">
+                    ${escapeHtml(sub)}
+                  </button>`).join("")}
+              </div>
+              ${ui.selectedSubcategory === "অন্যান্য" ? `
+                <div style="margin-top:12px;">
+                  <input type="text" class="text-input" id="otherSubField" style="border-color:var(--accent);"
+                    placeholder="এখানে জিনিসের নাম লিখুন (যেমন: আলু, তেল, পেঁয়াজ)" value="${escapeHtml(ui.otherSubText)}" />
+                </div>` : ""}
+              <div style="display:flex; gap:8px; margin-top:12px;">
+                <input type="text" class="text-input" id="customSubInput" style="flex:1;" placeholder="স্থায়ী তালিকাতে নতুন জিনিস যোগ করুন" value="${escapeHtml(ui.customSubInput)}" />
+                <button type="button" class="util-btn" id="addCustomSubBtn">+ যোগ</button>
+              </div>
+            </div>` : ""}
+
+          <div class="glass-primary specular amount-card panel-in d3">
+            <div class="step-label" style="margin-bottom:10px;">
+              <span class="step-num">${allBazarSubs.length > 0 ? "৩" : "২"}</span>
+              <span>কত টাকা? (বাংলা বা ইংরেজি সংখ্যা)</span>
+            </div>
+
+            <div class="amount-input-row">
+              <span class="taka-sign">৳</span>
+              <input type="text" inputmode="decimal" class="big-amount-input" id="amountField"
+                placeholder="০" value="${escapeHtml(ui.amountRaw)}" autocomplete="off" />
+              ${ui.amountRaw ? `<button type="button" class="clear-amt-btn" id="clearAmtBtn" aria-label="মুছুন">✕</button>` : ""}
+            </div>
+
+            <div class="quick-taka-row">
+              <button type="button" class="quick-btn" data-add-taka="50">+৳৫০</button>
+              <button type="button" class="quick-btn" data-add-taka="100">+৳১০০</button>
+              <button type="button" class="quick-btn" data-add-taka="500">+৳৫০০</button>
+              <button type="button" class="quick-btn" data-add-taka="1000">+৳১০০০</button>
+            </div>
+
+            <input type="text" class="text-input" id="noteField" style="margin-top:12px;"
+              placeholder="কিছু লিখতে চাইলে লিখুন (না লিখলেও চলবে)" value="${escapeHtml(ui.noteRaw)}" />
+
+            <div class="auto-date-hint">
+              <span>✓</span>
+              <span>তারিখ ও সময় অটোমেটিক সেভ হবে (${formatBanglaDate(today)})</span>
+            </div>
+          </div>
+
+          <button type="button" class="save-btn panel-in d3" id="saveEntryBtn">
+            ✓ সেভ করুন — ${escapeHtml(activeCat.name)}${allBazarSubs.length > 0 && activeSubLabel ? " (" + escapeHtml(activeSubLabel) + ")" : ""}
+          </button>
+        `;
+
+        bindThemeDots();
+
+        document.getElementById("btnTypeExpense").onclick = () => {
+          ui.entryType = "EXPENSE"; ui.selectedCategoryId = "bazar"; ui.selectedSubcategory = "চাল"; render();
+        };
+        document.getElementById("btnTypeIncome").onclick = () => {
+          ui.entryType = "INCOME"; ui.selectedCategoryId = "inc_rahat"; ui.selectedSubcategory = ""; render();
+        };
+        document.querySelectorAll("[data-cat-id]").forEach(btn => {
+          btn.onclick = () => {
+            ui.selectedCategoryId = btn.getAttribute("data-cat-id");
+            ui.selectedSubcategory = ui.selectedCategoryId === "bazar" ? "চাল" : "";
+            render();
+          };
+        });
+        document.querySelectorAll("[data-sub-name]").forEach(btn => {
+          btn.onclick = () => { ui.selectedSubcategory = btn.getAttribute("data-sub-name"); render(); };
+        });
+
+        const otherSubEl = document.getElementById("otherSubField");
+        if (otherSubEl) otherSubEl.oninput = e => { ui.otherSubText = e.target.value; };
+
+        const customSubEl = document.getElementById("customSubInput");
+        const addSubBtn = document.getElementById("addCustomSubBtn");
+        if (customSubEl && addSubBtn) {
+          customSubEl.oninput = e => { ui.customSubInput = e.target.value; };
+          addSubBtn.onclick = () => {
+            const val = ui.customSubInput.trim();
+            if (!val) return;
+            if (!state.customBazarItems.includes(val)) state.customBazarItems.push(val);
+            ui.selectedSubcategory = val; ui.customSubInput = "";
+            persist(); render();
+          };
+        }
+
+        const amountEl = document.getElementById("amountField");
+        amountEl.oninput = e => { ui.amountRaw = e.target.value; };
+        const clearAmtBtn = document.getElementById("clearAmtBtn");
+        if (clearAmtBtn) clearAmtBtn.onclick = () => { ui.amountRaw = ""; render(); };
+
+        document.querySelectorAll("[data-add-taka]").forEach(btn => {
+          btn.onclick = () => {
+            const add = Number(btn.getAttribute("data-add-taka"));
+            const cur = Number(normalizeDigits(ui.amountRaw)) || 0;
+            ui.amountRaw = String(cur + add);
+            amountEl.value = ui.amountRaw;
+          };
+        });
+
+        const noteEl = document.getElementById("noteField");
+        noteEl.oninput = e => { ui.noteRaw = e.target.value; };
+
+        document.getElementById("saveEntryBtn").onclick = () => {
+          const parsed = Number(normalizeDigits(ui.amountRaw));
+          if (!parsed || parsed <= 0) {
+            showToast("আগে টাকার পরিমাণ লিখুন");
+            amountEl.focus();
+            return;
+          }
+          const entry = {
+            id: Date.now(),
+            type: ui.entryType,
+            categoryId: activeCat.id,
+            categoryName: activeCat.name,
+            subcategory: activeCat.id === "bazar"
+              ? (ui.selectedSubcategory === "অন্যান্য" ? (ui.otherSubText.trim() || "অন্যান্য") : ui.selectedSubcategory)
+              : "",
+            emoji: activeCat.emoji,
+            amount: Math.round(parsed),
+            note: ui.noteRaw.trim(),
+            date: todayISO(),
+            time: currentTimeBangla()
+          };
+          state.entries.unshift(entry);
+          ui.amountRaw = ""; ui.noteRaw = ""; ui.otherSubText = "";
+          persist(); render();
+          showToast(`সেভ হয়েছে: ${entry.subcategory || entry.categoryName} (${formatTaka(entry.amount)})`);
+        };
+      }
+
+      /* ============================================================
+         TAB 2: তালিকা (All Data, Exact Dates, Search, Accordion Edit/Delete)
+         ============================================================ */
+      function renderHistoryScreen(root) {
+        const today = todayISO();
+        const ym = today.slice(0, 7);
+        const yr = today.slice(0, 4);
+
+        const dailyExp = state.entries.filter(e => e.date === today && e.type === "EXPENSE").reduce((s, e) => s + e.amount, 0);
+        const monthlyExp = state.entries.filter(e => e.date.startsWith(ym) && e.type === "EXPENSE").reduce((s, e) => s + e.amount, 0);
+        const yearlyExp = state.entries.filter(e => e.date.startsWith(yr) && e.type === "EXPENSE").reduce((s, e) => s + e.amount, 0);
+
+        const q = ui.historySearch.trim().toLowerCase();
+        const filtered = state.entries.filter(e => {
+          if (ui.historyPeriod === "DAILY" && e.date !== today) return false;
+          if (ui.historyPeriod === "MONTHLY" && !e.date.startsWith(ym)) return false;
+          if (ui.historyPeriod === "YEARLY" && !e.date.startsWith(yr)) return false;
+          if (q) {
+            const hay = `${e.categoryName} ${e.subcategory} ${e.note} ${e.date} ${e.amount}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const grouped = new Map();
+        for (const e of filtered) {
+          if (!grouped.has(e.date)) grouped.set(e.date, []);
+          grouped.get(e.date).push(e);
+        }
+
+        let listHtml = "";
+        if (grouped.size === 0) {
+          listHtml = `
+            <div class="glass-card panel-in" style="padding:32px 20px; text-align:center;">
+              <div style="font-size:18px; font-weight:700; margin-bottom:6px;">এই সময়ে কোনো হিসাব পাওয়া যায়নি</div>
+              <div style="color:var(--text-secondary);">নিচের “হিসাব লিখুন” বাটনে চাপ দিয়ে নতুন হিসাব লিখুন।</div>
+            </div>`;
+        } else {
+          for (const [date, items] of grouped.entries()) {
+            const dayExp = items.filter(i => i.type === "EXPENSE").reduce((s, i) => s + i.amount, 0);
+            listHtml += `
+              <div class="day-heading panel-in">
+                <span>📅 ${formatBanglaDate(date)}</span>
+                <span class="text-exp">দিনের খরচ: ${formatTaka(dayExp)}</span>
+              </div>
+              ${items.map(item => `
+                <div class="glass-card specular entry-card ${ui.expandedId === item.id ? "expanded" : ""} panel-in" data-expand-id="${item.id}">
+                  <div class="entry-top">
+                    <div class="entry-icon">${item.emoji || "📝"}</div>
+                    <div class="entry-main">
+                      <div class="entry-title">${escapeHtml(item.categoryName)}${item.subcategory ? " — " + escapeHtml(item.subcategory) : ""}</div>
+                      <div class="entry-sub">তারিখ: ${formatBanglaDate(item.date)} · ${escapeHtml(item.time)}</div>
+                    </div>
+                    <div class="entry-amt ${item.type === "INCOME" ? "text-inc" : "text-exp"}">
+                      ${item.type === "INCOME" ? "+" : "-"}${formatTaka(item.amount)}
+                    </div>
+                  </div>
+                  <div class="accordion-wrap">
+                    <div class="accordion-inner">
+                      <div class="accordion-body">
+                        <div style="font-size:14px; color:var(--text-secondary);">
+                          ${item.note ? "নোট: " + escapeHtml(item.note) : "কোনো নোট নেই"}
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                          <button type="button" class="util-btn" data-edit-id="${item.id}" style="padding:7px 12px; font-size:13.5px;">এডিট</button>
+                          <button type="button" class="util-btn danger" data-del-id="${item.id}" style="padding:7px 12px; font-size:13.5px;">মুছুন</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>`).join("")}`;
+          }
+        }
+
+        root.innerHTML = `
+          <div class="top-bar panel-in">
+            <div class="app-title">সব হিসাবের তালিকা</div>
+            ${renderThemeDock()}
+          </div>
+
+          <div class="summary-grid-3 panel-in d1">
+            <div class="glass-primary stat-tile ${ui.historyPeriod === "DAILY" ? "active" : ""}" data-hist-period="DAILY">
+              <div class="sum-label">দৈনিক খরচ</div>
+              <div class="sum-val text-exp">${formatTaka(dailyExp)}</div>
+            </div>
+            <div class="glass-primary stat-tile ${ui.historyPeriod === "MONTHLY" ? "active" : ""}" data-hist-period="MONTHLY">
+              <div class="sum-label">মাসিক খরচ</div>
+              <div class="sum-val text-exp">${formatTaka(monthlyExp)}</div>
+            </div>
+            <div class="glass-primary stat-tile ${ui.historyPeriod === "YEARLY" ? "active" : ""}" data-hist-period="YEARLY">
+              <div class="sum-label">বাৎসরিক খরচ</div>
+              <div class="sum-val text-exp">${formatTaka(yearlyExp)}</div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px;" class="panel-in d1">
+            <input type="search" class="text-input" id="historySearch" placeholder="খুঁজুন (যেমন: মাছ, চাল, কারেন্ট বিল, রাহাত)…" value="${escapeHtml(ui.historySearch)}" />
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;" class="panel-in d2">
+            ${[["ALL", "সব হিসাব"], ["DAILY", "আজকের"], ["MONTHLY", "এই মাসের"], ["YEARLY", "এই বছরের"]].map(([k, lbl]) => `
+              <button type="button" class="sub-chip ${ui.historyPeriod === k ? "selected" : ""}" style="padding:8px 14px; font-size:14.5px;" data-hist-period="${k}">${lbl}</button>
+            `).join("")}
+          </div>
+
+          ${listHtml}
+        `;
+
+        bindThemeDots();
+
+        const searchEl = document.getElementById("historySearch");
+        searchEl.oninput = e => {
+          ui.historySearch = e.target.value;
+          render();
+          const el = document.getElementById("historySearch");
+          if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+        };
+
+        document.querySelectorAll("[data-hist-period]").forEach(btn => {
+          btn.onclick = () => { ui.historyPeriod = btn.getAttribute("data-hist-period"); render(); };
+        });
+
+        document.querySelectorAll("[data-expand-id]").forEach(card => {
+          card.addEventListener("click", e => {
+            if (e.target.closest("button")) return;
+            const id = Number(card.getAttribute("data-expand-id"));
+            ui.expandedId = ui.expandedId === id ? null : id;
+            document.querySelectorAll("[data-expand-id]").forEach(c => {
+              c.classList.toggle("expanded", Number(c.getAttribute("data-expand-id")) === ui.expandedId);
+            });
+          });
+        });
+
+        document.querySelectorAll("[data-edit-id]").forEach(btn => {
+          btn.onclick = e => {
+            e.stopPropagation();
+            const entry = state.entries.find(x => x.id === Number(btn.getAttribute("data-edit-id")));
+            if (entry) openEditSheet(entry);
+          };
+        });
+
+        document.querySelectorAll("[data-del-id]").forEach(btn => {
+          btn.onclick = e => {
+            e.stopPropagation();
+            const id = Number(btn.getAttribute("data-del-id"));
+            const found = state.entries.find(x => x.id === id);
+            if (!found) return;
+            ui.lastDeleted = found;
+            state.entries = state.entries.filter(x => x.id !== id);
+            ui.expandedId = null;
+            persist(); render();
+            showToast("হিসাব মুছে ফেলা হয়েছে", true);
+          };
+        });
+      }
+
+      /* ============================================================
+         TAB 3: মোট হিসাব (Interactive Donut Chart + Daily/Monthly/Yearly)
+         ============================================================ */
+      function buildPieWedgesSvg(sortedCats, totalExp) {
+        const cx = 90, cy = 90, r = 76;
+        if (sortedCats.length === 1) {
+          const c = sortedCats[0];
+          const color = CAT_COLORS[c.id] || "#0ea5e9";
+          return `<circle class="pie-wedge ${ui.drillCategoryName === c.name ? "selected" : ""}" cx="${cx}" cy="${cy}" r="${r}" fill="${color}" stroke="var(--glass-solid)" stroke-width="2" data-drill-name="${escapeHtml(c.name)}" />`;
+        }
+        let startAngle = -Math.PI / 2;
+        return sortedCats.map(c => {
+          const share = totalExp > 0 ? c.total / totalExp : 0;
+          const angle = share * Math.PI * 2;
+          const endAngle = startAngle + angle;
+          const x1 = cx + r * Math.cos(startAngle);
+          const y1 = cy + r * Math.sin(startAngle);
+          const x2 = cx + r * Math.cos(endAngle);
+          const y2 = cy + r * Math.sin(endAngle);
+          const largeArc = angle > Math.PI ? 1 : 0;
+          const color = CAT_COLORS[c.id] || "#0ea5e9";
+          const selected = ui.drillCategoryName === c.name ? "selected" : "";
+          const path = `<path class="pie-wedge ${selected}" d="M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z"
+            fill="${color}" stroke="var(--glass-solid)" stroke-width="2" data-drill-name="${escapeHtml(c.name)}" />`;
+          startAngle = endAngle;
+          return path;
+        }).join("");
+      }
+
+      function renderSummaryScreen(root) {
+        const today = todayISO();
+        const ym = today.slice(0, 7);
+        const yr = today.slice(0, 4);
+
+        const dailyExp = state.entries.filter(e => e.date === today && e.type === "EXPENSE").reduce((s, e) => s + e.amount, 0);
+        const monthlyExp = state.entries.filter(e => e.date.startsWith(ym) && e.type === "EXPENSE").reduce((s, e) => s + e.amount, 0);
+        const yearlyExp = state.entries.filter(e => e.date.startsWith(yr) && e.type === "EXPENSE").reduce((s, e) => s + e.amount, 0);
+
+        const periodEntries = state.entries.filter(e => {
+          if (ui.summaryPeriod === "DAILY") return e.date === today;
+          if (ui.summaryPeriod === "MONTHLY") return e.date.startsWith(ym);
+          return e.date.startsWith(yr);
+        });
+        const totalExp = periodEntries.filter(e => e.type === "EXPENSE").reduce((s, e) => s + e.amount, 0);
+        const totalInc = periodEntries.filter(e => e.type === "INCOME").reduce((s, e) => s + e.amount, 0);
+        const balance = totalInc - totalExp;
+        const periodTitle = ui.summaryPeriod === "DAILY" ? "আজকের (দৈনিক)" : (ui.summaryPeriod === "MONTHLY" ? "এই মাসের (মাসিক)" : "এই বছরের (বাৎসরিক)");
+
+        // Per-period totals for pie chart
+        const byCat = new Map();
+        for (const e of periodEntries) {
+          if (e.type !== "EXPENSE") continue;
+          const prev = byCat.get(e.categoryName) || { id: e.categoryId, name: e.categoryName, emoji: e.emoji, total: 0, count: 0 };
+          prev.total += e.amount; prev.count += 1;
+          byCat.set(e.categoryName, prev);
+        }
+        const sortedCats = Array.from(byCat.values()).sort((a, b) => b.total - a.total);
+
+        // Every-category Daily / Monthly / Yearly dashboard rows
+        const allCatDashboard = EXPENSE_CATEGORIES.map(cat => {
+          const catEntries = state.entries.filter(e => e.type === "EXPENSE" && (e.categoryId === cat.id || e.categoryName === cat.name));
+          const dTotal = catEntries.filter(e => e.date === today).reduce((s, e) => s + e.amount, 0);
+          const mTotal = catEntries.filter(e => e.date.startsWith(ym)).reduce((s, e) => s + e.amount, 0);
+          const yTotal = catEntries.filter(e => e.date.startsWith(yr)).reduce((s, e) => s + e.amount, 0);
+          return { ...cat, dTotal, mTotal, yTotal, count: catEntries.length };
+        });
+
+        // SVG Donut Chart
+        const r = 64, circ = 2 * Math.PI * r;
+        let offset = 0;
+        const donutArcs = sortedCats.map(c => {
+          const share = totalExp > 0 ? c.total / totalExp : 0;
+          const dash = Math.max(3, share * circ - 3);
+          const color = CAT_COLORS[c.id] || "#0ea5e9";
+          const selected = ui.drillCategoryName === c.name;
+          const html = `<circle class="donut-arc" cx="90" cy="90" r="${r}" fill="none"
+            stroke="${color}" stroke-width="${selected ? 25 : 20}"
+            stroke-dasharray="${dash} ${circ}" stroke-dashoffset="${-offset}"
+            transform="rotate(-90 90 90)" data-drill-name="${escapeHtml(c.name)}" />`;
+          offset += share * circ;
+          return html;
+        }).join("");
+
+        const pieSvg = buildPieWedgesSvg(sortedCats, totalExp);
+
+        const drillList = ui.drillCategoryName
+          ? periodEntries.filter(e => e.type === "EXPENSE" && e.categoryName === ui.drillCategoryName)
+          : [];
+
+        root.innerHTML = `
+          <div class="top-bar panel-in">
+            <div class="app-title">মোট হিসাব ও ড্যাশবোর্ড</div>
+            ${renderThemeDock()}
+          </div>
+
+          <div class="summary-grid-3 panel-in d1">
+            <div class="glass-primary stat-tile ${ui.summaryPeriod === "DAILY" ? "active" : ""}" data-sum-period="DAILY">
+              <div class="sum-label">দৈনিক খরচ</div>
+              <div class="sum-val text-exp">${formatTaka(dailyExp)}</div>
+            </div>
+            <div class="glass-primary stat-tile ${ui.summaryPeriod === "MONTHLY" ? "active" : ""}" data-sum-period="MONTHLY">
+              <div class="sum-label">মাসিক খরচ</div>
+              <div class="sum-val text-exp">${formatTaka(monthlyExp)}</div>
+            </div>
+            <div class="glass-primary stat-tile ${ui.summaryPeriod === "YEARLY" ? "active" : ""}" data-sum-period="YEARLY">
+              <div class="sum-label">বাৎসরিক খরচ</div>
+              <div class="sum-val text-exp">${formatTaka(yearlyExp)}</div>
+            </div>
+          </div>
+
+          <div class="glass-primary specular panel-in d1" style="padding:18px; margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div class="sum-label">${periodTitle} মোট খরচ</div>
+                <div class="sum-val text-exp" style="font-size:28px;" data-anim-taka="${totalExp}">${formatTaka(totalExp)}</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="sum-label">${periodTitle} আয় / জমা</div>
+                <div class="sum-val text-inc">${formatTaka(totalInc)}</div>
+              </div>
+            </div>
+            <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border-subtle); display:flex; justify-content:space-between; font-size:15.5px; font-weight:700;">
+              <span>হাতে আছে / ব্যালেন্স</span>
+              <span class="${balance >= 0 ? "text-inc" : "text-exp"}">${formatTaka(balance)}</span>
+            </div>
+          </div>
+
+          <!-- Interactive Pie / Donut Chart Card -->
+          <div class="glass-card panel-in d2" style="padding:18px; margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+              <div style="font-size:16.5px; font-weight:700;">${periodTitle} — পাই চার্ট</div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="sub-chip ${ui.chartMode === "PIE" ? "selected" : ""}" style="padding:6px 12px; font-size:13.5px;" data-chart-mode="PIE">পাই চার্ট</button>
+                <button type="button" class="sub-chip ${ui.chartMode === "DONUT" ? "selected" : ""}" style="padding:6px 12px; font-size:13.5px;" data-chart-mode="DONUT">ডোনাট</button>
+              </div>
+            </div>
+            ${sortedCats.length === 0 ? `<div style="color:var(--text-secondary);">এই সময়ে এখনও কোনো খরচ লেখা হয়নি।</div>` : `
+              <div class="donut-wrap">
+                <div class="donut-box" style="width:180px; height:180px;">
+                  <svg width="180" height="180" viewBox="0 0 180 180">
+                    ${ui.chartMode === "PIE" ? pieSvg : donutArcs}
+                  </svg>
+                  ${ui.chartMode === "DONUT" ? `
+                    <div class="donut-center">
+                      <span style="font-size:12px; color:var(--text-secondary);">মোট খরচ</span>
+                      <span style="font-size:16px; font-weight:700;">${formatTaka(totalExp)}</span>
+                    </div>` : ""}
+                </div>
+                <div style="flex:1; min-width:210px;">
+                  ${sortedCats.map(c => {
+                    const pct = totalExp > 0 ? Math.round((c.total / totalExp) * 100) : 0;
+                    const color = CAT_COLORS[c.id] || "#0ea5e9";
+                    return `
+                      <div style="margin-bottom:10px; cursor:pointer; padding:6px 8px; border-radius:12px; ${ui.drillCategoryName === c.name ? "background:var(--glass-tinted);" : ""}" data-drill-name="${escapeHtml(c.name)}">
+                        <div style="display:flex; justify-content:space-between; font-size:14.5px; font-weight:700;">
+                          <span><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:${color}; margin-right:6px;"></span>${c.emoji} ${escapeHtml(c.name)} (${toBanglaDigits(pct)}%)</span>
+                          <span class="text-exp">${formatTaka(c.total)}</span>
+                        </div>
+                        <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${color};"></div></div>
+                      </div>`;
+                  }).join("")}
+                </div>
+              </div>
+              ${drillList.length > 0 ? `
+                <div style="margin-top:10px; padding-top:12px; border-top:1px solid var(--border-subtle);">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <strong style="font-size:15px;">${escapeHtml(ui.drillCategoryName)} — বিস্তারিত (${toBanglaDigits(drillList.length)}টি)</strong>
+                    <button type="button" class="util-btn" id="closeDrillBtn" style="padding:5px 10px; font-size:13px;">বন্ধ</button>
+                  </div>
+                  ${drillList.map(d => `
+                    <div style="display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid var(--border-subtle); font-size:14.5px;">
+                      <span>${escapeHtml(d.subcategory || d.categoryName)} · <span style="color:var(--text-secondary);">${formatBanglaDate(d.date)}</span></span>
+                      <strong class="text-exp">${formatTaka(d.amount)}</strong>
+                    </div>`).join("")}
+                </div>` : ""}
+            `}
+          </div>
+
+          <!-- Every-Category Daily / Monthly / Yearly Dashboard -->
+          <div class="glass-card panel-in d3" style="padding:18px; margin-bottom:14px;">
+            <div style="font-size:16.5px; font-weight:700; margin-bottom:4px;">প্রতিটি ক্যাটাগরির ড্যাশবোর্ড</div>
+            <div style="font-size:13px; color:var(--text-secondary); margin-bottom:14px;">দৈনিক, মাসিক ও বাৎসরিক খরচের সম্পূর্ণ হিসাব (বিস্তারিত দেখতে চাপ দিন)</div>
+            <div class="cat-dash-grid">
+              ${allCatDashboard.map(cat => {
+                const color = CAT_COLORS[cat.id] || "#0ea5e9";
+                const isSel = ui.drillCategoryName === cat.name;
+                return `
+                  <div class="glass-solid specular cat-dash-card ${isSel ? "selected" : ""}" data-drill-name="${escapeHtml(cat.name)}">
+                    <div style="display:flex; align-items:center; justify-content:space-between;">
+                      <div style="display:flex; align-items:center; gap:9px;">
+                        <span style="width:10px; height:10px; border-radius:50%; background:${color};"></span>
+                        <span style="font-size:16px; font-weight:700;">${cat.emoji} ${escapeHtml(cat.name)}</span>
+                      </div>
+                      <span style="font-size:12.5px; color:var(--text-tertiary); font-weight:600;">${toBanglaDigits(cat.count)} বার</span>
+                    </div>
+                    <div class="cat-dash-cols">
+                      <div>
+                        <div class="mini-lbl">দৈনিক</div>
+                        <div class="mini-val ${cat.dTotal > 0 ? "text-exp" : ""}">${formatTaka(cat.dTotal)}</div>
+                      </div>
+                      <div>
+                        <div class="mini-lbl">মাসিক</div>
+                        <div class="mini-val ${cat.mTotal > 0 ? "text-exp" : ""}">${formatTaka(cat.mTotal)}</div>
+                      </div>
+                      <div>
+                        <div class="mini-lbl">বাৎসরিক</div>
+                        <div class="mini-val ${cat.yTotal > 0 ? "text-exp" : ""}">${formatTaka(cat.yTotal)}</div>
+                      </div>
+                    </div>
+                  </div>`;
+              }).join("")}
+            </div>
+          </div>
+
+          <div class="glass-card panel-in d3" style="padding:18px; display:flex; flex-direction:column; gap:10px;">
+            <div style="font-size:16.5px; font-weight:700;">থিম রঙ ও ব্যাকআপ</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              ${THEMES.map(t => `
+                <button type="button" class="sub-chip ${state.theme === t.id ? "selected" : ""}" style="padding:8px 14px; font-size:14.5px;" data-set-theme="${t.id}">${t.label}</button>
+              `).join("")}
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+              <button type="button" class="util-btn primary" id="exportCsvBtn">📥 এক্সেল (CSV) ডাউনলোড</button>
+              <button type="button" class="util-btn danger" id="clearAllBtn">🗑️ সব হিসাব মুছুন</button>
+            </div>
+          </div>
+        `;
+
+        bindThemeDots();
+
+        document.querySelectorAll("[data-chart-mode]").forEach(el => {
+          el.onclick = () => { ui.chartMode = el.getAttribute("data-chart-mode"); render(); };
+        });
+        document.querySelectorAll("[data-sum-period]").forEach(el => {
+          el.onclick = () => { ui.summaryPeriod = el.getAttribute("data-sum-period"); ui.drillCategoryName = null; render(); };
+        });
+        document.querySelectorAll("[data-drill-name]").forEach(el => {
+          el.onclick = () => {
+            const name = el.getAttribute("data-drill-name");
+            ui.drillCategoryName = ui.drillCategoryName === name ? null : name;
+            render();
+          };
+        });
+        const closeDrill = document.getElementById("closeDrillBtn");
+        if (closeDrill) closeDrill.onclick = () => { ui.drillCategoryName = null; render(); };
+
+        document.getElementById("exportCsvBtn").onclick = () => {
+          const rows = ["তারিখ,সময়,ধরন,ক্যাটাগরি,আইটেম,টাকা,নোট"];
+          for (const e of state.entries) {
+            rows.push([
+              e.date, `"${e.time}"`, e.type === "INCOME" ? "আয়" : "খরচ",
+              `"${e.categoryName}"`, `"${e.subcategory || ""}"`, e.amount,
+              `"${(e.note || "").replace(/"/g, '""')}"`
+            ].join(","));
+          }
+          const blob = new Blob(["\uFEFF" + rows.join("\n")], { type: "text/csv;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url; a.download = "sohoj_hisab_report.csv"; a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast("এক্সেল ফাইল ডাউনলোড হয়েছে");
+        };
+
+        document.getElementById("clearAllBtn").onclick = () => {
+          state.entries = []; persist(); render(); showToast("সব হিসাব মুছে ফেলা হয়েছে");
+        };
+      }
+
+      function render() {
+        updateNav();
+        const root = document.getElementById("appRoot");
+        if (ui.tab === "add") renderAddScreen(root);
+        else if (ui.tab === "history") renderHistoryScreen(root);
+        else renderSummaryScreen(root);
+        bindSpecular();
+        animateTakaCounters();
+      }
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.onclick = () => {
+          ui.tab = btn.getAttribute("data-tab");
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+      });
+
+      window.addEventListener("scroll", () => {
+        const y = Math.min(70, window.scrollY * 0.08);
+        document.getElementById("orb1").style.transform = `translate3d(0, ${-y}px, 0)`;
+        document.getElementById("orb2").style.transform = `translate3d(0, ${y * 0.7}px, 0)`;
+      }, { passive: true });
+
+      applyTheme();
+      render();
+    })();
+  </script>
+</body>
+</html>
